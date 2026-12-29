@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZATCA QR — إنشاء وقراءة رمز الفاتورة الإلكترونية</title>
+    <meta name="description" content="أداة مجانية لإنشاء رمز QR لفواتير ZATCA (فاتورة) بصيغة TLV وBase64، وقراءة رمز فاتورة موجود وفك حقوله." />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Cpath d='M8 8h6v6H8zM18 8h6v6h-6zM8 18h6v6H8zM18 18h3v3h-3zM23 23h3v3h-3z' fill='white'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>رمز QR لفاتورة ZATCA</h1>
+        <p class="muted">إنشاء رمز فاتورة إلكترونية بصيغة TLV ثم Base64، وقراءة رمز موجود وفك حقوله — كله في المتصفح، مفيش رفع لأي سيرفر.</p>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="build">إنشاء رمز</button>
+        <button class="tab" data-tab="read">قراءة رمز</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="panel-build" class="panel">
+        <form id="build-form" class="card form">
+          <label>اسم البائع <input id="seller" value="شركة النور للتجارة" maxlength="120" /></label>
+          <label>الرقم الضريبي <input id="vat" value="310122393500003" inputmode="numeric" maxlength="15" dir="ltr" /></label>
+          <label>وقت الفاتورة (ISO 8601) <input id="timestamp" dir="ltr" /></label>
+          <div class="row">
+            <label>الإجمالي مع الضريبة <input id="total" value="115.00" inputmode="decimal" dir="ltr" /></label>
+            <label>إجمالي الضريبة <input id="vatTotal" value="15.00" inputmode="decimal" dir="ltr" /></label>
+          </div>
+          <p class="hint">الحقول ٦ إلى ٩ تخص المرحلة الثانية وتحتاج توقيع من نظام متكامل مع ZATCA، فهي مش موجودة هنا.</p>
+        </form>
+
+        <section class="card result">
+          <div id="qr" class="qr"></div>
+          <div class="meta">
+            <div id="status" class="status"></div>
+            <div class="payload-row">
+              <code id="payload" dir="ltr"></code>
+              <button id="copy" class="ghost small" type="button">نسخ</button>
+            </div>
+            <p id="counter" class="muted small"></p>
+          </div>
+        </section>
+
+        <section class="card wide">
+          <h2>الحقول المشفّرة</h2>
+          <div id="fields"></div>
+        </section>
+      </section>
+
+      <section id="panel-read" class="panel" hidden>
+        <section class="card">
+          <label>الصق نص الرمز من الفاتورة (Base64)
+            <textarea id="decode-input" dir="ltr" rows="4" placeholder="AQxCb2JzIFJlY29yZHMCDzMxMDEyMjM5MzUwMDAwMwMUMjAyMi0wNC0yNVQxNTozMDowMFoEBzEwMDAuMDAFBjE1MC4wMA=="></textarea>
+          </label>
+          <button id="decode-button" class="primary" type="button">اقرأ الرمز</button>
+          <div id="decode-result"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        مبني على مواصفة ZATCA لرمز QR (Tag-Length-Value) — الحقول ١ إلى ٥.
+        <a href="https://github.com/shekoom484-bit/zatca-qr">الكود على GitHub</a> ·
+        <a href="https://zatca.gov.sa/en/E-Invoicing/SystemsDevelopers/Documents/QRCodeCreation.pdf">دليل ZATCA</a>
+      </p>
+      <p class="muted small">الأداة مساعدة تطوير، وليست بديلاً عن نظام فوترة معتمد من الهيئة.</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

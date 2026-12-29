@@ -1,0 +1,51 @@
+{
+  "name": "zatca-qr",
+  "version": "0.1.0",
+  "description": "ZATCA (Fatoora) e-invoice QR: encode, decode and validate the Phase 1 TLV payload. Arabic-first docs.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "zatca",
+    "fatoora",
+    "saudi",
+    "e-invoicing",
+    "qr",
+    "tlv",
+    "vat",
+    "arabic"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "zatca-qr": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "node scripts/build-demo.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "^1.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
