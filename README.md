@@ -27,15 +27,15 @@
 ## التركيب
 
 ```bash
-npm install zatca-qr
+npm install @shehab3456/zatca-qr
 ```
 
-> الحزمة جاهزة للنشر على npm، لكنها لم تُنشر بعد. للتجربة من المستودع: `npm install && npm run build`، أو استخدم الأداة في المتصفح.
+> منشورة على npm: https://www.npmjs.com/package/@shehab3456/zatca-qr
 
 ## الاستخدام
 
 ```ts
-import { encodeQr, decodeQr } from 'zatca-qr';
+import { encodeQr, decodeQr } from '@shehab3456/zatca-qr';
 
 const payload = encodeQr({
   sellerName: 'شركة النور للتجارة',
@@ -65,10 +65,10 @@ decoded.overLimit; // false (ZATCA بيحدد ٧٠٠ حرف أقصى)
 من الطرفية:
 
 ```bash
-npx zatca-qr --seller "شركة النور للتجارة" --vat 310122393500003 \
+npx @shehab3456/zatca-qr --seller "شركة النور للتجارة" --vat 310122393500003 \
   --total 115.00 --vat-total 15.00 --qr
 
-npx zatca-qr --decode "AQxCb2JzIFJlY29yZHMCDzMxMDEyMjM5MzUwMDAwMwMUMjAyMi0wNC0yNVQxNTozMDowMFoEBzEwMDAuMDAFBjE1MC4wMA=="
+npx @shehab3456/zatca-qr --decode "AQxCb2JzIFJlY29yZHMCDzMxMDEyMjM5MzUwMDAwMwMUMjAyMi0wNC0yNVQxNTozMDowMFoEBzEwMDAuMDAFBjE1MC4wMA=="
 ```
 
 ## الواجهة
