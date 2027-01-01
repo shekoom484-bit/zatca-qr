@@ -1,3 +1,5 @@
+[![CI](https://github.com/shekoom484-bit/zatca-qr/actions/workflows/ci.yml/badge.svg)](https://github.com/shekoom484-bit/zatca-qr/actions/workflows/ci.yml)
+
 # zatca-qr — رمز QR لفاتورة ZATCA (فاتورة) بالعربي
 
 **English summary:** A small, dependency-free TypeScript library and CLI that builds, decodes and validates the QR payload Saudi Arabia's ZATCA (Fatoora) requires on e-invoices: the five Phase 1 fields encoded as Tag-Length-Value, then Base64. It reproduces ZATCA's own worked example byte for byte, counts lengths in UTF-8 bytes (the bug that breaks Arabic seller names), validates the 15-digit VAT number, the ISO timestamp and the amounts, and ships a browser tool that builds a scannable QR and decodes an existing one. 15 tests.
